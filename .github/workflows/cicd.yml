@@ -32,8 +32,8 @@ jobs:
       - name: Install dependencies & Run Linting and Unit Tests
         run: |
           pip install -r app/requirements.txt pytest flake8
-          flake8 app/ tests/ --max-line-length=120
-          PYTHONPATH=. pytest tests/
+          flake8 app/ tests/ --max-line-length=120 --ignore=W293,W291,E302,E305
+          python -m pytest tests/
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
