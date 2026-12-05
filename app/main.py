@@ -94,7 +94,7 @@ def book_service():
 
 @app.route("/health", methods=["GET"])
 def health():
-    return jsonify({"status": "healthy"}), 500
+    return jsonify({"status": "healthy"}), 200
 
 
 if __name__ == "__main__":
