@@ -321,25 +321,31 @@ def index():
         bookings = cur.fetchall()
         cur.close()
         conn.close()
-return render_template_string(HTML_TEMPLATE, bookings=bookings)
+    return render_template_string(HTML_TEMPLATE, bookings=bookings)
+
+
 @app.route("/book", methods=["POST"])
 def book_service():
-vehicle_no = request.form.get("vehicle_no")
-service_type = request.form.get("service_type")
-conn = get_db_connection()
-if conn:
-init_db()
-cur = conn.cursor()
-cur.execute(
-"INSERT INTO bookings (vehicle_no, service_type) VALUES (%s, %s);",
-(vehicle_no, service_type)
-)
-conn.commit()
-cur.close()
-conn.close()
-return index()
+    vehicle_no = request.form.get("vehicle_no")
+    service_type = request.form.get("service_type")
+    conn = get_db_connection()
+    if conn:
+        init_db()
+        cur = conn.cursor()
+        cur.execute(
+            "INSERT INTO bookings (vehicle_no, service_type) VALUES (%s, %s);",
+            (vehicle_no, service_type)
+        )
+        conn.commit()
+        cur.close()
+        conn.close()
+    return index()
+
+
 @app.route("/health", methods=["GET"])
 def health():
-return jsonify({"status": "healthy"}), 200
-if name == "main":
-app.run(host="0.0.0.0", port=5000)
+    return jsonify({"status": "healthy"}), 200
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
