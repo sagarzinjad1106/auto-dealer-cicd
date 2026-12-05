@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: autodealer-db
+    environment:
+      POSTGRES_USER: dealeruser
+      POSTGRES_PASSWORD: dealerpassword
+      POSTGRES_DB: autodealer
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dealeruser -d autodealer"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build: .
+    container_name: autodealer-web
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: postgresql://dealeruser:dealerpassword@db:5432/autodealer
+    depends_on:
+      db:
+        condition: service_healthy

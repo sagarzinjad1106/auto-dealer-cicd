@@ -1,0 +1,9 @@
+@"
+.terraform/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+__pycache__/
+*.pyc
+.env
+"@ | Set-Content -Path .gitignore -Encoding UTF8
